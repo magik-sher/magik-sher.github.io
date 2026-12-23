@@ -4,20 +4,19 @@ const ctx=canvas.getContext('2d',{alpha:false}),stops=[0,163,240],hashes=['intro
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,FPS=24,MEDIA_SPEED=2.5,W=2560,H=1440,COUNT=241;
 const clamp=(n,a=0,b=COUNT-1)=>Math.min(b,Math.max(a,n));
 const alt=document.querySelector('#alternate'),main=[0,1,4],groupOf=[0,1,1,2,2];
-let current=0,scene=0,moving=false,serial=0,rendered=0,settled=0,showIndex=0,activeVideo=null,motionStarted=0;
+let current=0,scene=0,moving=false,serial=0,rendered=0,settled=0,showIndex=0,activeVideo=null,motionStarted=0,targetId=0,pendingId=null;
 const masterImages=new Map(),masterJobs=new Map(),atlas=new Map(),atlasJobs=new Map(),failed=new Set();
-const nativeVideo=direction=>{
+const nativeVideo=(direction,from,to,duration)=>{
  const video=document.createElement('video');
  video.className='motion-video';video.muted=true;video.defaultMuted=true;video.playsInline=true;
  video.preload='none';video.disablePictureInPicture=true;video.setAttribute('aria-hidden','true');
  video.setAttribute('muted','');video.setAttribute('playsinline','');
- video.dataset.direction=direction;video.style.opacity='0';
+ video.dataset.direction=direction;video.dataset.from=from;video.dataset.to=to;video.dataset.duration=duration;video.style.opacity='0';
  world.insertBefore(video,canvas);return video;
 };
-const forward=nativeVideo('forward'),backward=nativeVideo('reverse');
-const videos=[forward,backward];
-const mediaTime=(frame,video)=>(video===forward?frame:COUNT-1-frame)/(FPS*MEDIA_SPEED);
-const mediaFrame=(video,time)=>clamp(Math.round(time*FPS*MEDIA_SPEED)*(video===forward?1:-1)+(video===forward?0:COUNT-1));
+const clips=new Map([['0:163',nativeVideo('01f',0,163,2)],['163:0',nativeVideo('01r',163,0,2)],['163:240',nativeVideo('12f',163,240,1.25)],['240:163',nativeVideo('12r',240,163,1.25)]]);
+const videos=[...clips.values()];
+const mediaFrame=(video,time)=>{const from=Number(video.dataset.from),to=Number(video.dataset.to);return clamp(Math.round(from+(to-from)*clamp(time/(video.duration||Number(video.dataset.duration)),0,1)))};
 function pauseAll(){for(const v of videos)v.pause()}
 function showCanvas(){
  canvas.style.opacity='1';
@@ -50,7 +49,7 @@ function loadMaster(frame,priority='low'){
  masterJobs.set(frame,job);return job;
 }
 function prepareNative(video,preload='auto'){
- if(!video.getAttribute('src')){video.preload=preload;video.src='assets/motion-'+video.dataset.direction+'.mp4?v=16';video.load()}
+ if(!video.getAttribute('src')){video.preload=preload;video.src='assets/v18/'+video.dataset.direction+'.mp4';video.load()}
  else if(preload==='auto'&&video.preload!=='auto')video.preload='auto';
 }
 function panel(id){
@@ -67,9 +66,10 @@ function freezeActive(){
  if(video.readyState>=2){const frame=mediaFrame(video,video.currentTime);try{ctx.drawImage(video,0,0,W,H);markFrame(frame,'motion-still');showCanvas()}catch(_){}}
 }
 function warmAfter(frame){
- if(frame===0){prepareNative(forward);loadMaster(163)}
- else if(frame===163){loadMaster(240);prepareNative(backward)}
- else if(frame===240)prepareNative(backward);
+ if(reduced)return;
+ const outgoing=[...clips.entries()].filter(([key])=>key.startsWith(frame+':')).map(([,v])=>v);
+ for(const v of outgoing)prepareNative(v);
+ if(frame===0)loadMaster(163);else if(frame===163){loadMaster(240);loadMaster(0)}else loadMaster(163);
 }
 function settle(id,frame,token,video=null){
  if(token!==serial)return;
@@ -88,13 +88,14 @@ function settle(id,frame,token,video=null){
   });
  }
  warmAfter(frame);
+ if(pendingId!==null){const queued=pendingId;pendingId=null;if(queued!==id)requestAnimationFrame(()=>go(queued));}
 }
 function awaitReady(video,time,token){
  return new Promise(resolve=>{
   let sought=false;const initial=performance.now();
   function check(){
    if(token!==serial||video.error){resolve(false);return}
-   if(performance.now()-initial>2200){resolve(false);return}
+   if(performance.now()-initial>3500){resolve(false);return}
    if(video.readyState>=1&&!sought){
     sought=true;
     try{if(Math.abs(video.currentTime-time)>.018)video.currentTime=Math.min(time,Math.max(0,video.duration-.02))}catch(_){resolve(false);return}
@@ -107,15 +108,17 @@ function awaitReady(video,time,token){
 }
 async function beginNative(video,from,to,id,duration,token){
  prepareNative(video);
- const t0=mediaTime(from,video),t1=mediaTime(to,video),distance=Math.abs(to-from);
+ const t0=0;
  if(!(await awaitReady(video,t0,token)))return false;
+ const t1=video.duration||Number(video.dataset.duration);
  if(token!==serial)return false;
- try{video.playbackRate=clamp((distance/(FPS*MEDIA_SPEED))/(duration/1000),.5,4);const result=video.play();let timer;
+ try{video.playbackRate=1;const result=video.play();let timer;
   const started=await Promise.race([Promise.resolve(result).then(()=>true).catch(()=>false),new Promise(r=>{timer=setTimeout(()=>r(false),1300)})]);clearTimeout(timer);
   if(!started||token!==serial){video.pause();return false}
  }catch(_){video.pause();return false}
  if(token!==serial){video.pause();return false}
- showVideo(video);stage.dataset.transition='native';
+ showVideo(video);stage.dataset.transition='native';stage.dataset.firstMotionMs=String(Math.round(performance.now()-motionStarted));const quality0=video.getVideoPlaybackQuality?.();
+ const ahead=clips.get(to+':'+(to>from?240:0));if(ahead&&ahead!==video)prepareNative(ahead);
  let lastTime=video.currentTime,lastAdvance=performance.now();
  return new Promise(resolve=>{
   function tick(now){
@@ -126,8 +129,8 @@ async function beginNative(video,from,to,id,duration,token){
    const logical=Math.round(from+(to-from)*progress);
    markFrame(logical,'native-video');
    if(progress>=.5&&current!==id)panel(id);
-   if(time>=t1-.5/(FPS*MEDIA_SPEED)||video.ended){settle(id,to,token,video);resolve(true);return}
-   if(video.error||now-lastAdvance>950){freezeActive();video.pause();resolve(false);return}
+   if(time>=t1-1/60||video.ended){const q=video.getVideoPlaybackQuality?.();if(q&&quality0){stage.dataset.droppedFrames=String(q.droppedVideoFrames-quality0.droppedVideoFrames);stage.dataset.totalFrames=String(q.totalVideoFrames-quality0.totalVideoFrames)}settle(id,to,token,video);resolve(true);return}
+   if(video.error||now-lastAdvance>1800){freezeActive();video.pause();resolve(false);return}
    requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
@@ -179,13 +182,15 @@ function fallback(from,to,id,duration,token){
  requestAnimationFrame(tick);
 }
 function go(id,instant=false){
- const token=++serial,from=moving?rendered:settled,to=stops[groupOf[id]],distance=Math.abs(to-from);
+ if(moving&&!instant){pendingId=id;return}
+ const requested=id,from=settled;let to=stops[groupOf[id]];
+ if(!instant&&!reduced&&Math.abs(stops.indexOf(to)-stops.indexOf(from))>1){pendingId=requested;id=main[1];to=stops[1]}
+ const token=++serial,distance=Math.abs(to-from);targetId=id;
  freezeActive();pauseAll();
  if(!distance||instant||reduced){settle(id,to,token);return}
  moving=true;motionStarted=performance.now();stage.dataset.transition='preparing';loadMaster(to,'high');
- const duration=(420+distance*7.3)/.7;
- const video=to>from?forward:backward;
- if(!video.canPlayType('video/mp4; codecs="avc1.640032"')){fallback(from,to,id,duration,token);return}
+ const video=clips.get(from+':'+to);const duration=(Number(video?.dataset.duration)||1.5)*1000;
+ if(!video||!video.canPlayType('video/mp4; codecs="avc1.640032"')){fallback(from,to,id,duration,token);return}
  beginNative(video,from,to,id,duration,token).then(ok=>{
   if(ok||token!==serial)return;
   const latest=rendered,remain=Math.abs(to-latest);
@@ -193,14 +198,14 @@ function go(id,instant=false){
  }).catch(()=>{if(token===serial)fallback(rendered,to,id,duration,token)});
 }
 function cancelAuto(){}
-function step(d){if(!moving&&scene+d>=0&&scene+d<=2)go(main[scene+d])}
+function step(d){const origin=moving?groupOf[targetId]:scene;const target=origin+d;if(target>=0&&target<=2)go(main[target])}
 function blocked(){return document.querySelector('dialog[open]')||!menu.hidden}
 let lastWheel=-500,sum=0,used=false,swipe;
 window.addEventListener('wheel',e=>{
  if(e.ctrlKey||blocked())return;
  e.preventDefault();const now=performance.now();
  if(now-lastWheel>155){used=false;sum=0}lastWheel=now;
- if(moving||used){used=true;return}
+ if(used)return
  sum+=e.deltaY*(e.deltaMode?30:1);if(Math.abs(sum)>22){used=true;step(Math.sign(sum))}
 },{passive:false});
 stage.addEventListener('touchstart',e=>{swipe=e.touches.length===1&&!blocked()?e.touches[0]:null},{passive:true});
@@ -211,11 +216,9 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();if(e.key==='Home')go(0);else if(e.key==='End')go(4);else step(['ArrowDown','PageDown','ArrowRight'].includes(e.key)?1:-1)}
 });
 alt.onclick=()=>{if(!moving)panel([0,2,1,4,3][current])};
-next.onclick=()=>{if(!moving)go(main[(scene+1)%3])};
+next.onclick=()=>{go(main[((moving?groupOf[targetId]:scene)+1)%3])};
 panel(0);stage.dataset.transition='idle';
-loadMaster(0,'high').then(()=>{
- if(!reduced){prepareNative(forward);loadMaster(163)}
-});
+loadMaster(0,'high');if(!reduced){const first=clips.get('0:163');prepareNative(first);first.addEventListener('loadeddata',()=>loadMaster(163),{once:true})}
 const menu=document.querySelector('#menu'),menuBtn=document.querySelector('#menuBtn');function hideMenu(){menu.hidden=true;menuBtn.setAttribute('aria-expanded','false')}menuBtn.addEventListener('click',()=>{menu.hidden=!menu.hidden;menuBtn.setAttribute('aria-expanded',String(!menu.hidden));if(!menu.hidden)cancelAuto()});document.querySelector('#menuClose').addEventListener('click',hideMenu);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const i=hashes.indexOf(a.getAttribute('href').slice(1));if(i<0)return;e.preventDefault();hideMenu();go(i);history.replaceState(null,'','#'+hashes[i])}));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)hideMenu();});if(location.hash){const i=hashes.indexOf(location.hash.slice(1));if(i>=0)requestAnimationFrame(()=>go(i,true))}
 const formats=[{name:'Микромагия',title:'Микро<br>магия.',desc:'Карты, монеты, кольца и телефоны. Гости держат реквизит в руках и становятся частью шоу.',image:'assets/1.webp',caption:'Магия рядом / 01'},{name:'Детское шоу',title:'Детское <br>шоу.',desc:'Безопасные трюки, яркий реквизит, забавные сценки и участие каждого ребёнка.',image:'assets/kids.jpg',caption:'Семейное шоу / 02'},{name:'Сценическое шоу',title:'Сценическое <br>шоу.',desc:'Крупный реквизит, визуальные эффекты и динамичные номера, заметные даже с последних рядов.',image:'assets/stage.jpg',caption:'Большая сцена / 03'}];
 const showButtons=[...document.querySelectorAll('[data-show]')],showTitle=document.querySelector('#showTitle'),showDesc=document.querySelector('#showDesc'),showImage=document.querySelector('#showImage'),showCaption=document.querySelector('#showCaption');let imgTimer=0;

@@ -1,272 +1,42 @@
-<!doctype html>
-<html lang="ru" class="intro-loading">
-<head>
-  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
-<link rel="shortcut icon" href="/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/favicon.png">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080D17">
-  <meta name="description" content="SHER — иллюзионное шоу для событий, которые хочется помнить. Астана и выездные выступления.">
-  <title>SHER — The Art of Impossible</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/card-flip.css">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="css/editorial.css">
-  <link rel="stylesheet" href="css/intro-loader.css">
-</head>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#030303"><meta name="description" content="SHER — фокусник-иллюзионист в Астане. Микромагия, детское и сценическое шоу."><title>SHER — Искусство невозможного</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="style.css?v=15"><link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin></head>
 <body>
-  <div class="intro-loader" id="intro-loader" aria-hidden="true">
-    <svg class="intro-loader__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="presentation">
-      <defs>
-        <clipPath id="intro-logo-mask">
-          <text class="intro-loader__word" x="400" y="360" text-anchor="middle">SHER</text>
-        </clipPath>
-        <filter id="intro-letter-glow" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="0 13" result="soft-glow"/>
-          <feFlood flood-color="#feffd9" flood-opacity=".68" result="glow-color"/>
-          <feComposite in="glow-color" in2="soft-glow" operator="in" result="glow"/>
-          <feMerge>
-            <feMergeNode in="glow"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-        <mask id="intro-moving-light" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="600" mask-type="luminance">
-          <rect width="800" height="600" fill="#000"/>
-          <g id="intro-swinging-light" fill="#fff">
-            <path d="m383,275.25l-29.1,37.09c-1.06,1.34-.1,3.31,1.61,3.31h88.99c1.71,0,2.67-1.97,1.61-3.31l-29.1-37.09c-8.65-11.03-25.35-11.03-34,0Z"/>
-            <animateTransform attributeName="transform" type="rotate"
-              values="-26 400 130;26 400 130;-26 400 130"
-              keyTimes="0;.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"
-              calcMode="spline" dur="2s" repeatCount="indefinite"/>
-          </g>
-        </mask>
-      </defs>
-      <text class="intro-loader__word" x="400" y="360" text-anchor="middle">SHER</text>
-      <g clip-path="url(#intro-logo-mask)" mask="url(#intro-moving-light)" filter="url(#intro-letter-glow)">
-        <text class="intro-loader__word intro-loader__word--lit" x="400" y="360" text-anchor="middle">SHER</text>
-      </g>
-    </svg>
+<main class="journey" id="journey">
+  <div class="stage" id="stage">
+   <div class="world"><canvas id="frames" width="2560" height="1440" role="img" aria-label="Кинематографичная сцена Шера, управляемая прокруткой"></canvas><div class="veil"></div></div>
+   <header class="topbar">
+     <a href="#intro" class="wordmark" aria-label="SHER, начало">SHER<sup>®</sup></a>
+     <div class="top-center">THE ART OF IMPOSSIBLE <span>ASTANA / KZ</span></div>
+     <div class="top-actions"><button class="text-button book" data-book>Бронирование</button><button id="menuBtn" class="pill" type="button" aria-controls="menu" aria-expanded="false">Меню <span class="menu-icon"><i></i><i></i></span></button></div>
+   </header>
+   <nav id="menu" class="nav-overlay" hidden aria-label="Разделы сайта"><div class="nav-head"><span>SHER / INDEX</span><button id="menuClose" type="button" class="icon-button" aria-label="Закрыть меню">×</button></div><a href="#intro">Начало <span>01</span></a><a href="#artist">Об артисте <span>02</span></a><a href="#shows">Программы <span>03</span></a><a href="#moments">Моменты <span>04</span></a><a href="#final">Финал <span>05</span></a><button data-book>Обсудить событие</button></nav>
+   <div class="intro-copy scene-panel is-active" data-scene="0">
+     <div class="hero-bottom"><h1>НЕВОЗМОЖНОЕ<span>.</span></h1><p class="hero-sub">Момент, когда привычная реальность перестаёт работать.</p></div>
+   </div>
+   <section class="scene-panel artist" data-scene="1" aria-label="Об артисте">
+     <div class="copy left"><p class="tiny">Не просто фокусы</p><h2>Вы запомните не как это было. А то, что почувствовали.</h2><p>Настоящее удивление невозможно поставить на паузу. SHER — фокусник-иллюзионист второго поколения. Более 9 лет он создаёт моменты, в которых зрители становятся частью представления, а обычные предметы превращаются в повод усомниться в собственных глазах.</p></div>
+     <div class="data right">
+       <div><strong>10<span>+</span></strong><span>Лет на сцене</span></div><div><strong>02</strong><span>Поколения иллюзионистов</span></div>
+     </div>
+   </section>
+   <section class="scene-panel shows" data-scene="2" aria-label="Программы">
+     <div class="copy left"><p class="tiny">Три формата. Одна магия.</p><h2 id="showTitle">Микро<br>магия.</h2><p id="showDesc">Карты, монеты, кольца и телефоны. Гости держат реквизит в руках и становятся частью шоу.</p><button id="showBook" type="button" class="pill light">Выбрать программу</button></div>
+     <div class="selector right"><span class="tiny">Выберите шоу</span><div class="selection" role="tablist" aria-label="Формат шоу">
+      <button role="tab" aria-selected="true" data-show="0"><span>01</span>Микромагия</button><button role="tab" aria-selected="false" data-show="1"><span>02</span>Детское шоу</button><button role="tab" aria-selected="false" data-show="2"><span>03</span>Сценическое шоу</button>
+     </div><div class="show-preview" id="showPreview"><img src="assets/1.webp" id="showImage" alt="Микромагия SHER"><span id="showCaption">Магия рядом / 01</span></div></div>
+   </section>
+   <section class="scene-panel moments" data-scene="3" aria-label="Моменты">
+     <div class="copy left"><p class="tiny">Живые эмоции</p><h2>Магия происходит рядом.</h2><p>От камерного фуршета до большой сцены — формат подстраивается под пространство, аудиторию и характер вашего события.</p><a class="pill" target="_blank" rel="noopener noreferrer" href="https://instagram.com/magic.sher">Смотреть Instagram</a></div>
+     <div class="moments-view right"><button class="moment-thumb" data-photo="0"><img src="assets/kids.jpg" alt="Детское интерактивное шоу"><span>Семейные события</span></button><button class="moment-thumb" data-photo="1"><img src="assets/stage.jpg" alt="Сценическое выступление"><span>Большая сцена</span></button></div>
+   </section>
+   <section class="scene-panel finale" data-scene="4" aria-label="Финал">
+     <div class="final-copy"><p class="tiny">Настоящее удивление</p><h2>Оставьте место для невозможного.</h2><p>Расскажите о своём событии — вместе подберём программу, которая подойдёт именно вашей аудитории.</p><button class="pill light" data-book>Обсудить выступление</button></div>
+     <div class="final-contacts"><a target="_blank" rel="noopener noreferrer" href="https://wa.me/77064304371">WhatsApp <span>+7 706 430 43 71</span></a><a target="_blank" rel="noopener noreferrer" href="https://instagram.com/magic.sher">Instagram <span>@magic.sher</span></a></div>
+   </section>
+   <nav class="chapter-rail" aria-label="Навигация по сцене"><a href="#intro" data-jump="0" aria-current="step"><i></i><span>Начало</span></a><a href="#artist" data-jump="1"><i></i><span>Артист</span></a><a href="#final" data-jump="2"><i></i><span>Финал</span></a><button id="alternate" hidden></button></nav>
+   <footer class="bottombar"><button class="drag-hint" id="next" aria-label="Следующий раздел"><span id="hintText">Листайте вниз</span><span class="down">↓</span></button><a class="download" href="app.html">Скачать приложение <span aria-hidden="true">↗</span></a></footer>
   </div>
-  <header class="topbar" data-intro-locked inert>
-    <a class="brand" href="#top" aria-label="SHER — на главную">SHER<span>®</span></a>
-    <nav class="main-nav" aria-label="Главная навигация">
-      <a href="#story" data-i18n="nav.about">Идея</a>
-      <a href="#programs" data-i18n="nav.programs">Программы</a>
-      <a href="#moments" data-i18n="nav.moments">Моменты</a>
-      <a href="#contact" data-i18n="nav.contacts">Контакты</a>
-    </nav>
-    <div class="header-actions"><a class="topbar-cta" href="https://wa.me/77064304371" target="_blank" rel="noopener"><span data-i18n="nav.book">Обсудить событие</span> <span>↗</span></a></div>
-  </header>
-
-  <main data-intro-locked inert>
-    <section class="hero hero-portal-scroll" id="top" aria-label="SHER — иллюзионное шоу">
-      <div class="hero-portal-pin" id="hero-portal-pin">
-        <div class="portal-stage" id="portal-stage" role="group" aria-label="Сцены иллюзионного шоу">
-          <img class="portal-scene portal-scene--curtains is-active" src="images/portal-curtains.png" alt="">
-          <img class="portal-scene portal-scene--rabbit" src="images/portal-rabbit.png" alt="">
-          <img class="portal-scene portal-scene--magician" src="images/portal-magician.png" alt="">
-          <div class="portal-blackout" id="portal-blackout" aria-hidden="true"></div>
-          <span class="portal-stage-counter" id="portal-stage-counter" aria-hidden="true"></span>
-          <span class="sr-only" id="portal-status" aria-live="polite">Сцена 1: театральные кулисы</span>
-        </div>
-        <div class="hero-vignette" aria-hidden="true"></div>
-
-        <aside class="social-rail" aria-label="Социальные сети">
-          <a href="https://instagram.com/magic.sher" target="_blank" rel="noopener"><span>Instagram</span><i>◎</i></a>
-          <a href="https://wa.me/77064304371" target="_blank" rel="noopener"><span>WhatsApp</span><i>↗</i></a>
-        </aside>
-        <div class="hero-inner">
-          <div class="hero-info-stack" aria-label="Информация о сценах">
-            <article class="hero-copy hero-frame-info is-active" data-frame-info="0" aria-hidden="false">
-              <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="hero.frame1.eyebrow">АСТАНА · ИЛЛЮЗИОННОЕ ШОУ</span></p>
-              <p class="hero-overline" data-i18n="hero.frame1.overline">ПРЕДСТАВЛЕНИЕ НАЧИНАЕТСЯ</p>
-              <h1 id="hero-title" data-i18n-html="hero.frame1.title">ИСКУССТВО<br>НЕВОЗМОЖНОГО<span class="title-period">.</span></h1>
-              <p class="hero-name"><span data-i18n="hero.role">Фокусник-иллюзионист</span> <strong>SHER</strong></p>
-              <p class="hero-lede" data-i18n="hero.frame1.lede">За кулисами скрывается мир, где привычная реальность вот-вот изменится.</p>
-              <div class="hero-actions">
-                <a class="button button-light" href="#programs"><span data-i18n="hero.cta">Выбрать шоу</span> <span>↗</span></a>
-                <a class="text-link" href="https://instagram.com/magic.sher" target="_blank" rel="noopener"><span data-i18n="hero.instagram">Смотреть Instagram</span> <span>↗</span></a>
-              </div>
-            </article>
-            <article class="hero-copy hero-frame-info" data-frame-info="1" aria-hidden="true">
-              <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="hero.frame2.eyebrow">МИГ ПЕРЕД ЧУДОМ</span></p>
-              <p class="hero-overline" data-i18n="hero.frame2.overline">СЛЕДИТЕ ЗА ВЗГЛЯДОМ</p>
-              <h2 data-i18n-html="hero.frame2.title">КРОЛИК<br>В ЦИЛИНДРЕ</h2>
-              <p class="hero-name"><span data-i18n="hero.frame2.name">Первый секрет представления</span> <strong>01</strong></p>
-              <p class="hero-lede" data-i18n="hero.frame2.lede">Взгляд цепляется за детали, а разгадка оказывается ближе, чем кажется.</p>
-              <div class="hero-actions">
-                <a class="button button-light" href="#programs"><span data-i18n="hero.cta">Выбрать шоу</span> <span>↗</span></a>
-                <a class="text-link" href="#story"><span data-i18n="hero.frame2.link">История SHER</span> <span>↗</span></a>
-              </div>
-            </article>
-            <article class="hero-copy hero-frame-info" data-frame-info="2" aria-hidden="true">
-              <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="hero.frame3.eyebrow">ФИНАЛЬНЫЙ ВЫХОД</span></p>
-              <p class="hero-overline" data-i18n="hero.frame3.overline">SHER НА СЦЕНЕ</p>
-              <h2 data-i18n-html="hero.frame3.title">НЕВОЗМОЖНОЕ<br>НА ОДНОЙ СЦЕНЕ</h2>
-              <p class="hero-name"><span data-i18n="hero.frame3.name">Иллюзионное шоу для вашего события</span> <strong>SHER</strong></p>
-              <p class="hero-lede" data-i18n="hero.frame3.lede">Большие иллюзии, живые эмоции и момент, который объединяет весь зал.</p>
-              <div class="hero-actions">
-                <a class="button button-light" href="#programs"><span data-i18n="hero.cta">Выбрать шоу</span> <span>↗</span></a>
-                <a class="text-link" href="#contact"><span data-i18n="hero.frame3.link">Обсудить выступление</span> <span>↗</span></a>
-              </div>
-            </article>
-          </div>
-          <div class="hero-index" aria-hidden="true"><span id="hero-frame-index"></span><i></i><span></span></div>
-          <div class="hero-caption"><span data-i18n="hero.live">ИЛЛЮЗИОННОЕ ШОУ</span><span data-i18n="hero.caption">НЕ ВСЁ ЯВЛЯЕТСЯ ТЕМ, ЧЕМ КАЖЕТСЯ</span></div>
-        </div>
-        <div class="scroll-cue" aria-hidden="true"><span data-i18n="common.scroll">ПРОКРУТИТЕ, ЧТОБЫ УВИДЕТЬ БОЛЬШЕ</span><i></i></div>
-      </div>
-    </section>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track"><span>НЕВОЗМОЖНОЕ</span><b>✳</b><span>СТАНОВИТСЯ РЕАЛЬНЫМ</span><b>✳</b><span>НЕВОЗМОЖНОЕ</span><b>✳</b><span>СТАНОВИТСЯ РЕАЛЬНЫМ</span><b>✳</b></div>
-    </div>
-
-    <section class="story section-light" id="story">
-      <div class="section-label"><span>01 / О SHER</span><span>ИСКУССТВО УДИВЛЯТЬ</span></div>
-      <div class="story-grid">
-        <div class="story-heading">
-          <p class="mini-label">НЕ ПРОСТО ФОКУСЫ</p>
-          <h2 data-i18n-html="story.heading">Вы запомните<br>не <em>как это было.</em><br>А то, что <em>почувствовали.</em></h2>
-        </div>
-        <div class="story-copy">
-          <p class="story-lead" data-i18n="story.lead">Настоящее удивление невозможно поставить на паузу.</p>
-          <p data-i18n="story.body">SHER — фокусник-иллюзионист второго поколения. Более 10 лет он создаёт моменты, в которых зрители становятся частью представления, а обычные предметы превращаются в повод усомниться в собственных глазах.</p>
-          <div class="stats-row">
-            <div class="stat"><strong>10<span>+</span></strong><small data-i18n="story.stat1">лет выступлений</small></div>
-            <div class="stat"><strong>10 000<span>+</span></strong><small data-i18n="story.stat2">довольных клиентов</small></div>
-            <div class="stat"><strong>02</strong><small data-i18n="story.stat3">поколения иллюзионистов</small></div>
-          </div>
-        </div>
-      </div>
-      <div class="story-image">
-        <span class="card-cascade-frame" aria-hidden="true"><span class="card-cascade card-cascade--story" id="card-cascade"></span></span>
-      </div>
-    </section>
-
-    <section class="programs" id="programs">
-      <div class="programs-top">
-        <div class="section-label section-label-dark"><span data-i18n="programs.label">02 / ФОРМАТЫ</span><span data-i18n="programs.sub">ВЫБЕРИТЕ СВОЁ ВПЕЧАТЛЕНИЕ</span></div>
-        <div class="programs-heading">
-          <div><p class="mini-label mini-label-light"></p><h2 data-i18n-html="programs.heading">Три формата.<br><em>Одна магия.</em></h2></div>
-          <p class="programs-note" data-i18n="programs.note">Наведите курсор или коснитесь карточки, чтобы открыть детали выступления.</p>
-        </div>
-      </div>
-
-      <div class="roster-scroll"><div class="roster-stage"><div class="roster" data-flip-group="auto-close" data-flip-stagger aria-label="Форматы выступлений SHER">
-        <div class="flip-slot"><button class="flip-card flip-card--cyan" type="button" data-flip="hover" aria-label="Открыть детали программы Микромагия" aria-pressed="false">
-          <span class="card-shadow" aria-hidden="true"></span><span class="card-edge" aria-hidden="true"></span>
-          <span class="flip-card-inner">
-            <span class="flip-card-front">
-              <span class="face-light" aria-hidden="true"></span><img src="images/1.png" alt="">
-              <span class="card-topline"><span data-i18n="card.micro.top">ПРОГРАММА 01</span><span data-i18n="card.micro.tag">БЛИЗКАЯ МАГИЯ</span></span>
-              <span class="card-identity"><strong data-i18n="card.micro.title">Микромагия</strong><span data-i18n="card.micro.subtitle">Удивление на расстоянии вытянутой руки</span></span>
-              <span class="card-open">↗</span>
-            </span>
-            <span class="flip-card-back">
-              <span class="face-light" aria-hidden="true"></span><span class="card-topline"><span data-i18n="card.micro.backtop">01 / МИКРОМАГИЯ</span></span>
-              <span class="project-type" data-i18n="card.micro.type">БЛИЗКО. ЛИЧНО. НЕОБЪЯСНИМО.</span>
-              <strong class="project-title" data-i18n-html="card.micro.backtitle">Микро<br>магия</strong>
-              <span class="card-description" data-i18n="card.micro.desc">Карты, монеты, кольца и телефоны. Гости держат реквизит в руках и становятся частью шоу.</span>
-              <span class="project-meta"><b></b></span>
-            </span>
-          </span>
-        </button></div>
-
-        <div class="flip-slot"><button class="flip-card flip-card--violet" type="button" data-flip="hover" aria-label="Открыть детали программы Детский фокусник" aria-pressed="false">
-          <span class="card-shadow" aria-hidden="true"></span><span class="card-edge" aria-hidden="true"></span>
-          <span class="flip-card-inner">
-            <span class="flip-card-front">
-              <span class="face-light" aria-hidden="true"></span><img src="images/2.png" alt="">
-              <span class="card-topline"><span data-i18n="card.kids.top">ПРОГРАММА 02</span><span data-i18n="card.kids.tag">СЕМЕЙНОЕ ШОУ</span></span>
-              <span class="card-identity"><strong data-i18n="card.kids.title">Детский фокусник</strong><span data-i18n="card.kids.subtitle">Большие эмоции маленьких зрителей</span></span>
-              <span class="card-open">↗</span>
-            </span>
-            <span class="flip-card-back">
-              <span class="face-light" aria-hidden="true"></span><span class="card-topline"><span data-i18n="card.kids.backtop">02 / ДЕТСКОЕ ШОУ</span></span>
-              <span class="project-type" data-i18n="card.kids.type">СМЕХ. УЧАСТИЕ. ВОСТОРГ.</span>
-              <strong class="project-title" data-i18n-html="card.kids.backtitle">Детское<br>шоу</strong>
-              <span class="card-description" data-i18n="card.kids.desc">Безопасные трюки, яркий реквизит, забавные сценки и участие каждого ребёнка.</span>
-              <span class="project-meta"><b></b></span>
-            </span>
-          </span>
-        </button></div>
-
-        <div class="flip-slot"><button class="flip-card flip-card--lime" type="button" data-flip="hover" aria-label="Открыть детали Сценического шоу" aria-pressed="false">
-          <span class="card-shadow" aria-hidden="true"></span><span class="card-edge" aria-hidden="true"></span>
-          <span class="flip-card-inner">
-            <span class="flip-card-front">
-              <span class="face-light" aria-hidden="true"></span><img src="images/3.png" alt="">
-              <span class="card-topline"><span data-i18n="card.stage.top">ПРОГРАММА 03</span><span data-i18n="card.stage.tag">НА СЦЕНЕ</span></span>
-              <span class="card-identity"><strong data-i18n="card.stage.title">Сценическое шоу</strong><span data-i18n="card.stage.subtitle">Иллюзия для большой аудитории</span></span>
-              <span class="card-open">↗</span>
-            </span>
-            <span class="flip-card-back">
-              <span class="face-light" aria-hidden="true"></span><span class="card-topline"><span data-i18n="card.stage.backtop">03 / СЦЕНИЧЕСКОЕ ШОУ</span></span>
-              <span class="project-type" data-i18n="card.stage.type">МАСШТАБ. ЭНЕРГИЯ. ШОУ.</span>
-              <strong class="project-title" data-i18n-html="card.stage.backtitle">Сценическое<br>шоу</strong>
-              <span class="card-description" data-i18n="card.stage.desc">Крупный реквизит, визуальные эффекты и динамичные номера, заметные даже с последних рядов.</span>
-              <span class="project-meta"><b></b></span>
-            </span>
-          </span>
-        </button></div>
-      </div>
-      <p class="flip-hint"><span class="hint-dot"></span> НАЖМИТЕ НА КАРТОЧКУ, ЧТОБЫ УЗНАТЬ БОЛЬШЕ <span></span></p>
-      </div></div>
-    </section>
-
-    <section class="closeup section-light" id="moments">
-      <div class="section-label"><span data-i18n="moments.label">03 / В МОМЕНТЕ</span><span data-i18n="moments.sub">КАЖДЫЙ ЗРИТЕЛЬ — ЧАСТЬ ШОУ</span></div>
-      <div class="closeup-grid">
-        <div class="closeup-photo"><img src="images/kids.jpg" alt="Детское интерактивное шоу SHER"><span class="photo-note"></span></div>
-        <div class="closeup-copy">
-          <p class="mini-label"></p>
-          <h2 data-i18n-html="moments.heading">Магия<br>происходит<br><em>рядом.</em></h2>
-          <p data-i18n="moments.body">От камерного фуршета до большой сцены — формат подстраивается под пространство, аудиторию и характер вашего события.</p>
-          <a class="arrow-link" href="https://wa.me/77064304371" target="_blank" rel="noopener"><span data-i18n="moments.cta">Обсудить формат</span> <span>↗</span></a>
-        </div>
-        <div class="closeup-wide"><img src="images/stage.jpg" alt="Сценическое выступление иллюзиониста SHER"><span class="photo-note"></span></div>
-      </div>
-    </section>
-
-    <section class="booking" id="contact">
-      <div class="booking-bg" aria-hidden="true"><img src="images/portrait.jpg" alt=""></div>
-      <div class="booking-content">
-        <div class="section-label section-label-dark"><span data-i18n="contact.label">04 / БРОНИРОВАНИЕ</span><span data-i18n="contact.sub">СДЕЛАЕМ ЭТО НЕЗАБЫВАЕМЫМ</span></div>
-        <div class="booking-grid">
-          <div class="booking-copy">
-            <p class="mini-label mini-label-light"></p>
-            <h2 data-i18n-html="contact.heading">Оставьте<br>место для<br><em>невозможного.</em></h2>
-            <p data-i18n="contact.body">Расскажите о своём событии — вместе подберём программу, которая подойдёт именно вашей аудитории.</p>
-            <a class="button button-accent" href="https://wa.me/77064304371" target="_blank" rel="noopener"><span data-i18n="contact.cta">Забронировать выступление</span> <span>↗</span></a>
-          </div>
-          <div class="booking-details">
-            <a class="contact-row" href="https://wa.me/77064304371" target="_blank" rel="noopener"><span data-i18n="contact.phoneLabel">WHATSAPP / ТЕЛЕФОН</span><strong>+7 (706) 430 43 71</strong><i>↗</i></a>
-            <a class="contact-row" href="https://instagram.com/magic.sher" target="_blank" rel="noopener"><span>INSTAGRAM</span><strong>@MAGIC.SHER</strong><i>↗</i></a>
-            <div class="qr-row">
-              <a href="https://wa.me/77064304371" target="_blank" rel="noopener"><img src="images/whatsapp-qr.jpg" alt="QR-код WhatsApp"><span data-i18n="contact.write">Написать</span></a>
-              <a href="https://instagram.com/magic.sher" target="_blank" rel="noopener"><img src="images/instagram-qr.jpg" alt="QR-код Instagram"><span>Instagram</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer" data-intro-locked inert>
-    <a class="brand" href="#top">SHER<span>®</span></a>
-    <span data-i18n="footer.tagline">ИСКУССТВО НЕВОЗМОЖНОГО · МАГИЧЕСКОЕ ШОУ</span>
-    <a href="#top">В НАЧАЛО ↑</a>
-  </footer>
-
-  <script src="effects/card-flip.js"></script>
-  <script src="js/translations.js"></script>
-  <script src="js/site.js"></script>
-  <script src="js/portal-transition.js"></script>
-  <script src="js/magic-stage.js"></script>
-  <script src="js/intro-loader.js"></script>
-</body>
-</html>
+  
+</main>
+<dialog id="booking" class="dialog"><div class="dialog-inner"><button class="close-dialog" type="button" aria-label="Закрыть">×</button><span class="tiny">SHER / Бронирование</span><h2>Ваше событие.</h2><p>Подберём подходящую программу.</p><form id="bookingForm"><label>Формат<select id="format"><option value="">Помогите подобрать</option><option>Микромагия</option><option>Детское шоу</option><option>Сценическое шоу</option><option>Комбинированная программа</option></select></label><label>Дата<input type="date" id="date"></label><label>Детали<textarea id="details" rows="3" placeholder="Количество гостей, площадка, пожелания"></textarea></label><button type="submit" class="pill light">Продолжить в WhatsApp</button><small>Сообщение откроется в WhatsApp. Вы сами подтвердите отправку.</small></form></div></dialog>
+<dialog id="gallery" class="gallery"><button type="button" class="close-dialog" aria-label="Закрыть фотографию">×</button><img id="galleryImg" alt=""><p id="galleryCaption"></p></dialog>
+<script src="app.js?v=11" defer></script></body></html>

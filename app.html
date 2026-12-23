@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030303">
+<meta name="description" content="Приложение SHER для Android. Подберите шоу, составьте план мероприятия и свяжитесь с иллюзионистом напрямую.">
+<title>SHER — приложение для Android</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Manrope;src:url(assets/manrope.ttf) format('truetype');font-weight:400;font-display:swap}
+:root{--bg:#030303;--surface:#0c0b0a;--panel:#11100f;--fg:#e7e6e2;--sub:#aaa7a0;--gold:#bfa275;--line:#ffffff24;--cta:#d9c7a7;--cta-text:#14110e;--pad:4.1vw}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.65 Manrope,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+img{display:block;max-width:100%}
+.container{width:min(1180px,calc(100% - var(--pad)*2));margin-inline:auto}
+.topbar{border-bottom:1px solid var(--line);background:#030303}
+.topbar .container{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;min-height:87px;gap:14px}
+.brand{font-family:Arial,sans-serif;font-weight:700;font-size:28px;letter-spacing:-.085em;line-height:1;width:max-content}
+.brand sup{color:var(--gold);font-size:10px;letter-spacing:0;margin-left:4px;vertical-align:super}
+.tagline{margin:0;text-align:center;color:var(--sub);letter-spacing:.13em;font-size:11px;line-height:1.5}
+.tagline span{display:block;letter-spacing:.16em;color:#8d8880;font-size:10px}
+.back{justify-self:end;display:inline-flex;align-items:center;border-radius:50px;border:1px solid #ffffff50;padding:9px 15px;white-space:nowrap;font-size:14px;transition:.2s}
+.back:hover{background:var(--fg);color:var(--bg)}
+main{padding:54px 0 76px}
+.eyebrow{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:0 0 15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:38px;align-items:stretch;padding-bottom:38px;border-bottom:1px solid var(--line)}
+.app-heading{display:flex;align-items:center;gap:20px;margin:0 0 20px}
+.app-icon{width:100px;height:100px;flex:none;border-radius:25px;background:#0a0a0a;object-fit:contain;box-shadow:0 0 0 1px #ffffff24,0 16px 45px #0009}
+h1,h2,h3,p{margin-top:0}h1{font:400 clamp(46px,6.3vw,84px)/.93 Arial,Helvetica,sans-serif;letter-spacing:-.085em;margin:0 0 7px}
+h1 span{color:var(--gold)}
+.publisher{color:var(--gold);font-size:16px;margin:0}
+.desc{font-size:17px;color:var(--sub);max-width:43ch;margin-bottom:26px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 23px;padding:16px 0;border-block:1px solid var(--line)}
+.meta div{padding:0 13px;border-right:1px solid var(--line);min-width:0}
+.meta div:first-child{padding-left:0}.meta div:last-child{border:0}
+.meta strong{display:block;color:var(--fg);font-size:19px;font-weight:400;letter-spacing:-.045em;line-height:1.4}
+.meta span{display:block;color:var(--sub);font-size:13px}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.download{min-height:52px;padding:12px 25px;background:var(--cta);color:var(--cta-text);border:1px solid var(--cta);border-radius:30px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:600;transition:.2s;line-height:1.3}
+.download:hover{background:#f4e9d7;border-color:#f4e9d7}
+.download[aria-disabled="true"]{color:#bcb7ae;background:#25221d;border-color:#ffffff20;cursor:default}
+.download svg{width:20px;flex:none}
+.info-link{display:inline-flex;font-size:15px;color:var(--sub);min-height:48px;align-items:center;padding:8px 10px}
+.info-link:hover{color:var(--fg)}
+.release-note{margin:13px 0 0;color:var(--sub);font-size:13px}
+.hero-art{min-height:370px;border:1px solid var(--line);position:relative;isolation:isolate;overflow:hidden;border-radius:4px;background:#080705;display:flex;align-items:flex-end;padding:28px}
+.hero-art::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/stop2.png) center/cover no-repeat}
+.hero-art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 0%,#03030317 40%,#030303ed 100%)}
+.hero-art div{max-width:290px}
+.hero-art p{color:#ded7cb;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+.hero-art strong{font-size:clamp(28px,3.4vw,48px);font-weight:400;line-height:1.05;letter-spacing:-.07em}
+.hero-art strong span{color:var(--gold)}
+.main-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,330px);gap:48px;margin-top:43px;align-items:start}
+h2{font-size:clamp(28px,3vw,40px);line-height:1.1;font-weight:400;letter-spacing:-.05em;margin-bottom:22px}
+h3{font-size:18px;font-weight:400;letter-spacing:-.035em;margin-bottom:6px}
+.section-copy{color:var(--sub);max-width:62ch;margin-bottom:26px}
+.feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:38px}
+.feature{padding:20px;border:1px solid var(--line);background:linear-gradient(145deg,#11100f,#090909);border-radius:4px;min-height:163px}
+.feature svg{width:26px;height:26px;display:block;color:var(--gold);margin-bottom:19px}
+.feature p{font-size:14px;color:var(--sub);line-height:1.5;margin:0}
+.screenshot-gallery{display:flex;gap:14px;overflow-x:auto;padding:0 0 15px;scroll-snap-type:x mandatory;margin-bottom:35px}
+.screenshot-gallery figure{margin:0;flex:0 0 196px;scroll-snap-align:start}
+.screenshot-gallery img{width:100%;aspect-ratio:9/19.5;object-fit:contain;background:#10100e;border:1px solid var(--line);border-radius:13px}
+.screenshot-gallery figcaption{color:var(--sub);font-size:13px;padding-top:7px}
+.sidebar{border:1px solid var(--line);border-radius:4px;background:#080807;padding:24px}
+.sidebar h2{font-size:25px;margin:0 0 17px}
+.sidebar dl{margin:0 0 25px}
+.sidebar dl>div{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.sidebar dt{color:var(--sub);font-size:14px}.sidebar dd{margin:0;text-align:right;overflow-wrap:anywhere;font-size:14px}
+.sidebar small{display:block;color:var(--sub);font-size:13px;line-height:1.55}
+.sidebar .download{width:100%;margin-top:18px}
+#install{scroll-margin-top:25px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:step}
+.steps li{position:relative;padding:13px 0 17px 42px;border-top:1px solid var(--line);color:var(--sub);font-size:15px;counter-increment:step}
+.steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:13px;color:var(--gold);font-size:13px;font-variant-numeric:tabular-nums}
+.steps strong{display:block;color:var(--fg);font-weight:400;font-size:17px;line-height:1.3;margin-bottom:4px}
+.caution{border-left:2px solid var(--gold);padding:10px 12px;background:#bfa27509;margin:17px 0 0;color:#beb7ac;font-size:14px}
+.faq{margin-top:40px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{position:relative;list-style:none;cursor:pointer;padding:17px 30px 17px 0;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:12px;font-size:25px;color:var(--gold)}
+details[open] summary::after{content:"−"}
+details p{color:var(--sub);margin:0 24px 19px 0;font-size:15px}
+.contact{margin:26px 0 0;padding-top:21px;border-top:1px solid var(--line)}
+.contact h3{font-size:23px;letter-spacing:-.05em}
+.contact p{color:var(--sub);font-size:14px}
+.contact a{display:block;font-size:15px;margin:8px 0;color:var(--cta)}
+.contact a:hover{text-decoration:underline}
+.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--sub);font-size:13px}
+.footer .container{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.footer span{letter-spacing:.1em;text-transform:uppercase}
+.footer a:hover{color:var(--fg)}
+.sha{overflow-wrap:anywhere;font:12px/1.5 monospace;color:var(--sub);margin:12px 0}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:25px}.main-grid{gap:26px;grid-template-columns:minmax(0,1fr) minmax(260px,290px)}.hero-art{min-height:330px}.feature{padding:16px}}
+@media(max-width:680px){:root{--pad:5vw}.topbar .container{grid-template-columns:1fr 1fr;min-height:69px}.tagline{display:none}.back{font-size:13px;padding:8px 12px}.brand{font-size:25px}main{padding-top:34px;padding-bottom:44px}.hero{display:flex;flex-direction:column;gap:24px;padding-bottom:30px}.app-icon{width:76px;height:76px;border-radius:18px}.app-heading{gap:14px}.publisher{font-size:15px}.desc{font-size:16px;margin-bottom:20px}.meta{margin-bottom:17px}.meta strong{font-size:17px}.meta span{font-size:12px}.actions{gap:7px}.actions .download{flex:1}.info-link{font-size:14px;padding-inline:8px}.hero-art{min-height:210px;aspect-ratio:16/9;padding:18px}.hero-art p{font-size:11px}.hero-art strong{font-size:29px}.main-grid{display:flex;flex-direction:column;gap:28px;margin-top:29px}.main-grid>article,.sidebar{width:100%}.feature-list{gap:8px;margin-bottom:30px}.feature{min-height:155px;padding:14px}.feature h3{font-size:16px}.feature p{font-size:13px}.feature svg{width:22px;height:22px;margin-bottom:13px}.faq{margin-top:30px}.sidebar{padding:20px}.footer .container{align-items:flex-start}.footer a{text-align:right}}
+@media(max-width:370px){.feature-list{grid-template-columns:1fr}.feature{min-height:auto}.meta div{padding:0 8px}.hero-art{min-height:190px}.info-link{font-size:13px}.download{padding-inline:17px}.back{font-size:12px}.release-note{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Store gallery: native scroll snapping, accessible fullscreen image viewer. */
+.screens-section{padding:38px 0 30px;border-bottom:1px solid var(--line)}
+.screens-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:20px}
+.screens-heading .eyebrow{margin-bottom:9px}
+.screens-heading h2{margin-bottom:7px}
+.screens-heading p:not(.eyebrow){color:var(--sub);font-size:15px;margin:0}
+.carousel-controls{display:flex;gap:8px;flex:none}
+.carousel-controls button,.dialog-close,.dialog-step{appearance:none;display:grid;place-items:center;width:41px;height:41px;line-height:1;border:1px solid var(--line);background:#0f0e0d;color:var(--fg);border-radius:50%;font:29px/1 Arial;cursor:pointer;transition:background .2s,color .2s}
+.carousel-controls button:hover,.dialog-close:hover,.dialog-step:hover{background:var(--cta);color:var(--cta-text);border-color:var(--cta)}
+.carousel-controls button:disabled{opacity:.25;cursor:default;background:#0f0e0d;color:var(--fg)}
+.screenshot-gallery{display:flex;align-items:flex-start;gap:15px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;margin:0;scrollbar-width:thin;scrollbar-color:#625846 #0b0a09}
+.screenshot-gallery figure{margin:0;flex:0 0 clamp(170px,19.3vw,218px);scroll-snap-align:start;min-width:0}
+.shot-button{font:inherit;display:block;padding:0;border:0;width:100%;background:transparent;cursor:zoom-in;border-radius:17px}
+.screenshot-gallery img{width:100%;height:auto;aspect-ratio:1080/1920;object-fit:contain;background:#0a0908;border:1px solid #ffffff38;border-radius:17px;transition:border-color .2s,filter .2s}
+.shot-button:hover img{border-color:var(--gold);filter:brightness(1.08)}
+.screenshot-gallery figcaption{padding-top:12px;color:var(--sub);font-size:13px;line-height:1.45;min-height:57px}
+.screenshot-gallery figcaption strong,.screenshot-gallery figcaption span{display:block}
+.screenshot-gallery figcaption strong{color:var(--fg);font-size:15px;font-weight:400;margin-bottom:3px}
+.gallery-note{margin:8px 0 0;color:var(--sub);font-size:13px}
+.screen-dialog{background:#090908;color:var(--fg);padding:16px 20px;border:1px solid #ffffff44;border-radius:12px;width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+.screen-dialog::backdrop{background:#000d;backdrop-filter:blur(8px)}
+.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:10px}
+.dialog-top .eyebrow{font-size:11px;margin:0 0 3px}
+.dialog-top h2{font-size:23px;margin:0}
+.dialog-body{display:grid;grid-template-columns:41px minmax(0,1fr) 41px;align-items:center;gap:12px}
+.dialog-body img{width:auto;max-height:calc(100dvh - 165px);max-width:100%;justify-self:center;object-fit:contain;border:1px solid var(--line);border-radius:8px}
+.dialog-count{text-align:center;color:var(--sub);font-size:14px;margin:8px 0 0}
+.description-more{color:var(--sub);max-width:65ch;margin:-10px 0 25px}
+.whats-new{margin:31px 0 39px;padding:21px 23px;background:linear-gradient(135deg,#15120d,#080807);border:1px solid #bfa2753d;border-radius:4px}
+.whats-new .eyebrow{font-size:12px;margin:0 0 7px}
+.whats-new h3{font-size:24px;margin-bottom:8px}
+.whats-new p:last-child{margin:0;color:var(--sub);font-size:15px;line-height:1.6}
+@media(max-width:680px){.screens-section{padding:28px 0 22px}.screens-heading{gap:10px;align-items:center;margin-bottom:15px}.screens-heading p:not(.eyebrow){font-size:13px}.carousel-controls button{width:34px;height:34px;font-size:24px}.carousel-controls{gap:5px}.screenshot-gallery{gap:12px}.screenshot-gallery figure{flex:0 0 min(65vw,190px)}.screenshot-gallery figcaption{min-height:54px}.screen-dialog{padding:12px}.dialog-body{grid-template-columns:30px minmax(0,1fr) 30px;gap:5px}.dialog-step{width:30px;height:30px;font-size:23px}.dialog-top h2{font-size:20px}.dialog-close{width:34px;height:34px;font-size:24px}.whats-new{padding:17px}.dialog-body img{max-height:calc(100dvh - 145px)}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="container">
+<a href="index.html" class="brand" aria-label="SHER, главная">SHER<sup>®</sup></a>
+<p class="tagline">THE ART OF IMPOSSIBLE<span>ASTANA / KZ</span></p>
+<a class="back" href="index.html">На главный сайт</a>
+</div></header>
+<main class="container">
+<section class="hero" aria-labelledby="app-title">
+<div>
+<p class="eyebrow">Мобильное приложение</p>
+<div class="app-heading"><img class="app-icon" src="assets/app-icon.png" width="100" height="100" alt="Иконка приложения SHER"><div><h1 id="app-title">SHER<span>.</span></h1><p class="publisher">SHER · Искусство невозможного</p></div></div>
+<p class="desc">Создайте своё событие, подберите магическую программу и держите все детали выступления в одном месте.</p>
+<div class="meta" aria-label="Информация о приложении"><div><strong>Android 8+</strong><span>Совместимость</span></div><div><strong>1.1.1</strong><span>Версия</span></div><div><strong>13,1 МБ</strong><span>Установочный файл</span></div></div>
+<div class="actions"><a class="download" href="downloads/SHER.apk" download="SHER.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать APK</a><a href="#install" class="info-link">Как установить</a></div>
+<p class="release-note">Бесплатная загрузка APK с сайта SHER. Для Android 8.0 и новее.</p>
+</div>
+<div class="hero-art" role="img" aria-label="Фокусник SHER в кинематографичной сцене с картами"><div><p>Ваше событие. Ваш сценарий.</p><strong>Оставьте место для невозможного<span>.</span></strong></div></div>
+</section>
+<section class="screens-section" aria-labelledby="screens-title">
+<div class="screens-heading"><div><p class="eyebrow">Знакомство с приложением</p><h2 id="screens-title">Скриншоты приложения</h2><p>Реальные снимки интерфейса SHER на Android (интерфейс версии 1.1.1 не изменился). Нажмите на изображение, чтобы увидеть экран полностью.</p></div><div class="carousel-controls" aria-label="Прокрутка скриншотов"><button type="button" id="galleryPrev" aria-label="Предыдущие скриншоты">‹</button><button type="button" id="galleryNext" aria-label="Следующие скриншоты">›</button></div></div>
+<div class="screenshot-gallery" id="screenGallery" tabindex="0" aria-label="Галерея скриншотов приложения; горизонтальная прокрутка"><figure><button class="shot-button" type="button" data-shot="0" aria-label="Увеличить: Главная"><img src="assets/app-screens/01-home.png" width="1080" height="1920" alt="Скриншоты приложения SHER — Главная" ></button><figcaption><strong>Главная</strong><span>Все инструменты и быстрый доступ к созданию события</span></figcaption></figure><figure><button class="shot-button" type="button" data-shot="1" aria-label="Увеличить: Мои мероприятия"><img src="assets/app-screens/02-events.png" width="1080" height="1920" alt="Скриншоты приложения SHER — Мои мероприятия" ></button><figcaption><strong>Мои мероприятия</strong><span>Сохранение отдельных проектов</span></figcaption></figure><figure><button class="shot-button" type="button" data-shot="2" aria-label="Увеличить: План события"><img src="assets/app-screens/03-editor.png" width="1080" height="1920" alt="Скриншоты приложения SHER — План события" ></button><figcaption><strong>План события</strong><span>Детали, программа, тайминг и чек-лист</span></figcaption></figure><figure><button class="shot-button" type="button" data-shot="3" aria-label="Увеличить: Подбор программы"><img src="assets/app-screens/04-guide.png" width="1080" height="1920" alt="Скриншоты приложения SHER — Подбор программы" loading="lazy"></button><figcaption><strong>Подбор программы</strong><span>Форматы шоу и подбор для вашей аудитории</span></figcaption></figure><figure><button class="shot-button" type="button" data-shot="4" aria-label="Увеличить: О SHER"><img src="assets/app-screens/05-about.png" width="1080" height="1920" alt="Скриншоты приложения SHER — О SHER" loading="lazy"></button><figcaption><strong>О SHER</strong><span>Информация об иллюзионисте</span></figcaption></figure></div>
+<p class="gallery-note">Нажмите на любой экран, чтобы рассмотреть детали.</p>
+</section>
+<dialog class="screen-dialog" id="screenDialog" aria-labelledby="screenDialogTitle">
+<div class="dialog-top"><div><p class="eyebrow">SHER · Android</p><h2 id="screenDialogTitle">Экран приложения</h2></div><button class="dialog-close" type="button" id="closeScreen" aria-label="Закрыть просмотр">×</button></div>
+<div class="dialog-body"><button class="dialog-step" type="button" id="prevScreen" aria-label="Предыдущий экран">‹</button><img id="screenFull" alt="Увеличенный скриншот приложения"><button class="dialog-step" type="button" id="nextScreen" aria-label="Следующий экран">›</button></div>
+<p class="dialog-count" id="screenCount" aria-live="polite"></p>
+</dialog>
+<div class="main-grid">
+<article>
+
+<section aria-labelledby="about-title">
+<h2 id="about-title">О приложении</h2>
+<p class="section-copy">SHER — приложение для организации выступлений фокусника и иллюзиониста. Оно помогает превратить первый замысел в готовый план события: выбрать программу, собрать информацию о гостях и площадке, согласовать пожелания и держать все детали под рукой.</p><p class="description-more">Создавайте отдельные проекты для разных мероприятий, сохраняйте дату, время и адрес, комбинируйте форматы магии, составляйте тайминг и отмечайте задачи в чек-листе. Готовый план можно отправить организаторам, а с SHER связаться напрямую через WhatsApp или Instagram. Ваши проекты сохраняются на устройстве.</p>
+<div class="feature-list" aria-label="Возможности приложения">
+<div class="feature"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="6" width="22" height="19" rx="2"/><path d="M3 12h22M9 3v6m10-6v6M9 17h4m3 0h3m-10 4h7"/></svg><h3>Мои мероприятия</h3><p>Создавайте отдельные проекты и сохраняйте детали на телефоне.</p></div>
+<div class="feature"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m11 4 10 3-5 18-10-3z"/><path d="m13 3 11 2 2 12M9 17l7-5m-6 8 4-3"/></svg><h3>Подбор программы</h3><p>Микромагия, детское и сценическое шоу, включая комбинированный формат.</p></div>
+<div class="feature"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="20" height="22" rx="2"/><path d="m8 10 2 2 4-4m-6 10 2 2 4-4m3-5h3m-3 7h3"/></svg><h3>Тайминг и чек-лист</h3><p>Продумайте программу события, подготовьте площадку и проверьте задачи.</p></div>
+<div class="feature"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 5h18v14H11l-6 5z"/><path d="M9 10h10m-10 4h6"/></svg><h3>Связь с SHER</h3><p>Поделитесь планом и пожеланиями, откройте WhatsApp или Instagram.</p></div>
+</div>
+
+</section>
+<section id="install" aria-labelledby="install-title">
+<h2 id="install-title">Установка на Android</h2>
+<ol class="steps">
+<li><strong>Скачайте установочный файл</strong>Откройте эту страницу на Android и нажмите «Скачать APK».</li>
+<li><strong>Откройте APK</strong>Найдите файл SHER.apk в загрузках браузера или в приложении «Файлы».</li>
+<li><strong>Разрешите установку, если Android попросит</strong>Для браузера или файлового менеджера подтвердите установку из этого источника. Названия пунктов могут различаться на разных телефонах.</li>
+<li><strong>Нажмите «Установить»</strong>После завершения откройте SHER из списка приложений. При обновлении можно установить новую версию поверх предыдущей, если подпись совпадает.</li>
+</ol>
+<p class="caution">Android может предупредить об установке вне Google Play. Скачивайте приложение только с официальной страницы SHER, не отключайте Play Protect и проверяйте предупреждения системы.</p>
+</section>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Частые вопросы</h2>
+<details><summary>На каких телефонах работает приложение?</summary><p>На Android 8.0 (Oreo) и новее. APK не устанавливается на iPhone или iPad. На iOS можно использовать веб-сайт SHER.</p></details>
+<details><summary>Где хранятся мои мероприятия?</summary><p>Созданные проекты и черновики хранятся локально на вашем устройстве. Интернет необходим для открытия сайта и внешних сервисов связи.</p></details>
+<details><summary>Как обновлять приложение?</summary><p>Когда появится новая версия, скачайте свежий APK с этой страницы. Android предложит обновление, если имя пакета и подпись совпадают. Перед удалением установленного приложения сохраните важные сведения о мероприятиях.</p></details>
+</section>
+</article>
+<aside class="sidebar" aria-label="Сведения о версии">
+<h2>Сведения</h2>
+<dl><div><dt>Разработчик</dt><dd>SHER</dd></div><div><dt>Тип файла</dt><dd>APK</dd></div><div><dt>Версия</dt><dd>1.1.1</dd></div><div><dt>Android</dt><dd>8.0 и новее</dd></div><div><dt>Категория</dt><dd>Организация событий</dd></div><div><dt>Размер</dt><dd>13,1 МБ</dd></div><div><dt>Распространение</dt><dd>Сайт SHER</dd></div></dl>
+<small>Это страница прямой загрузки APK, не карточка Google Play.</small>
+<a class="download" href="downloads/SHER.apk" download="SHER.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать APK</a>
+<details><summary>Контрольная сумма SHA-256</summary><p class="sha">5d8008e5f43ddf2f3a429c5772b3c211410c7c81033509a803c309deead2f3e8</p></details>
+<div class="contact"><h3>Поддержка</h3><p>Вопросы по приложению и выступлениям.</p><a href="https://wa.me/77064304371" target="_blank" rel="noopener noreferrer">WhatsApp · +7 706 430 43 71</a><a href="https://instagram.com/magic.sher" target="_blank" rel="noopener noreferrer">Instagram · @magic.sher</a></div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="container"><span>SHER · Астана</span><a href="index.html">Вернуться на главную</a></div></footer>
+<script>
+(() => {
+  const gallery=document.querySelector('#screenGallery'), buttons=[...gallery.querySelectorAll('[data-shot]')], navPrev=document.querySelector('#galleryPrev'), navNext=document.querySelector('#galleryNext'), dialog=document.querySelector('#screenDialog'), img=document.querySelector('#screenFull'), title=document.querySelector('#screenDialogTitle'), count=document.querySelector('#screenCount'), close=document.querySelector('#closeScreen');
+  const sync=()=>{navPrev.disabled=gallery.scrollLeft<3;navNext.disabled=gallery.scrollLeft+gallery.clientWidth>=gallery.scrollWidth-4;};
+  function shift(direction){const step=(buttons[0].parentElement.getBoundingClientRect().width+15)*Math.max(1,Math.floor(gallery.clientWidth/(buttons[0].parentElement.getBoundingClientRect().width+15))-1); gallery.scrollBy({left:direction*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  navPrev.addEventListener('click',()=>shift(-1));navNext.addEventListener('click',()=>shift(1));
+  gallery.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();
+  let i=0,origin;
+  function show(index){i=(index+buttons.length)%buttons.length;const thumb=buttons[i].querySelector('img'), caption=buttons[i].nextElementSibling.querySelector('strong').textContent;img.src=thumb.src;img.alt=thumb.alt;title.textContent=caption;count.textContent=(i+1)+' из '+buttons.length;}
+  buttons.forEach(b=>b.addEventListener('click',()=>{origin=b;show(Number(b.dataset.shot));dialog.showModal();close.focus();}));
+  document.querySelector('#prevScreen').addEventListener('click',()=>show(i-1));document.querySelector('#nextScreen').addEventListener('click',()=>show(i+1));close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.addEventListener('close',()=>origin&&origin.focus({preventScroll:true}));
+  dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(i+(e.key==='ArrowLeft'?-1:1));}});
+})();
+</script>
+</body>
+</html>

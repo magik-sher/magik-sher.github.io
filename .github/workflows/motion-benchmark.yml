@@ -1,0 +1,25 @@
+name: SHER motion browser benchmark
+on:
+  push:
+    branches: ['staging-sher-v18-motion']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: |
+          npm install --no-save --no-package-lock playwright
+          which google-chrome
+          git show 9dcdc6ccef2217412b897ce883c3abbed57852dc:index.html | sed 's/app.js?v=16/baseline.js?v=16/' > baseline.html
+          git show 9dcdc6ccef2217412b897ce883c3abbed57852dc:app.js > baseline.js
+      - run: node .github/motion-benchmark.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motion-benchmark
+          path: /tmp/motion-report.json

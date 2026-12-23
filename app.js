@@ -122,6 +122,13 @@ async function beginNative(video,from,to,id,duration,token){
  if(token!==serial){video.pause();return false}
  showVideo(video);stage.dataset.transition='native';stage.dataset.firstMotionMs=String(Math.round(performance.now()-motionStarted));const quality0=video.getVideoPlaybackQuality?.();
  const ahead=clips.get(to+':'+(to>from?240:0));if(ahead&&ahead!==video)prepareNative(ahead);
+ if(to===240){
+  const reverse=clips.get('240:163');
+  const warmReverse=()=>{if(token!==serial||video.paused)return;const ranges=video.buffered;
+   if(ranges.length&&ranges.end(ranges.length-1)>=t1-.12)prepareNative(reverse);
+   else setTimeout(warmReverse,90);
+  };warmReverse();
+ }
  let lastTime=video.currentTime,lastAdvance=performance.now();
  return new Promise(resolve=>{
   function tick(now){

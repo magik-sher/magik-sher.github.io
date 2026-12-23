@@ -2,6 +2,9 @@
 const stage=document.querySelector('#stage'),canvas=document.querySelector('#frames'),world=document.querySelector('.world'),panels=[...document.querySelectorAll('.scene-panel')],rail=[...document.querySelectorAll('.chapter-rail a')],hint=document.querySelector('#hintText'),next=document.querySelector('#next');
 const ctx=canvas.getContext('2d',{alpha:false}),stops=[0,163,240],hashes=['intro','artist','shows','moments','final'];
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,FPS=24,MEDIA_SPEED=2.5,W=2560,H=1440,COUNT=241;
+const conn=navigator.connection,lowPower=(navigator.deviceMemory||8)<5||(navigator.hardwareConcurrency||8)<5,slowNet=conn&&(conn.saveData||/2g|3g/.test(conn.effectiveType||'')||(conn.downlink>0&&conn.downlink<5));
+const bigDisplay=matchMedia('(pointer:fine)').matches&&(Math.ceil(innerWidth*devicePixelRatio)>1920||Math.ceil(innerHeight*devicePixelRatio)>1080);
+const motionTier=bigDisplay&&!lowPower&&!slowNet?'v18-1440':'v18';stage.dataset.motionTier=motionTier;
 const clamp=(n,a=0,b=COUNT-1)=>Math.min(b,Math.max(a,n));
 const alt=document.querySelector('#alternate'),main=[0,1,4],groupOf=[0,1,1,2,2];
 let current=0,scene=0,moving=false,serial=0,rendered=0,settled=0,showIndex=0,activeVideo=null,motionStarted=0,targetId=0,pendingId=null;
@@ -49,7 +52,7 @@ function loadMaster(frame,priority='low'){
  masterJobs.set(frame,job);return job;
 }
 function prepareNative(video,preload='auto'){
- if(!video.getAttribute('src')){video.preload=preload;video.src='assets/v18/'+video.dataset.direction+'.mp4';video.load()}
+ if(!video.getAttribute('src')){video.preload=preload;video.src='assets/'+motionTier+'/'+video.dataset.direction+'.mp4';video.load()}
  else if(preload==='auto'&&video.preload!=='auto')video.preload='auto';
 }
 function panel(id){

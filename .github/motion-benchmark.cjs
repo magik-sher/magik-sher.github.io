@@ -13,9 +13,9 @@ const server=http.createServer((req,res)=>{
  const report=[];
  try{
  for(const [name,file] of [['v16','baseline.html'],['v18','index.html']]){
- const context=await browser.newContext({viewport:{width:1366,height:768},deviceScaleFactor:1});const page=await context.newPage();const cd=await context.newCDPSession(page);
+ const context=await browser.newContext({viewport:{width:2560,height:1440},deviceScaleFactor:1});await context.addInitScript(()=>{Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>8});Object.defineProperty(navigator,'deviceMemory',{get:()=>8})});const page=await context.newPage();const cd=await context.newCDPSession(page);
  await cd.send('Network.enable');await cd.send('Network.emulateNetworkConditions',{offline:false,latency:60,downloadThroughput:2500000,uploadThroughput:1000000});
- await page.goto('http://localhost:8077/'+file,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#stage')?.dataset.transition==='idle');
+ await page.goto('http://localhost:8077/'+file,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#stage')?.dataset.transition==='idle');if(name==='v18'){const tier=await page.locator('#stage').getAttribute('data-motion-tier');if(tier!=='v18-1440')throw Error('Incorrect tier '+tier)}
  await page.waitForFunction(()=>document.querySelector('#frames')?.dataset.frame==='0',{timeout:15000});
  const results=[];
  for(const [direction,expect] of [[1,163],[1,240],[-1,163],[-1,0],[1,163]]){

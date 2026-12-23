@@ -1,0 +1,49 @@
+name: Assemble verified SHER v15
+on:
+  push:
+    branches:
+      - staging-sher-v15-upload-20261223
+permissions:
+  contents: write
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reconstruct and verify exact website bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/sher-v15"
+          mkdir -p "$work/site"
+          cat .sher-upload/parts/base-* > "$work/base.tar"
+          cat .sher-upload/parts/delta-* > "$work/delta.tar"
+          echo "d320ae16213fb7f375aa0c7e01c4c431379a79ae723001bb3eade47954b360ba  $work/base.tar" | sha256sum -c -
+          echo "c9328495cfb92825f1df90fc19a9189194ae9a647b1a4d7a1792b7c732547a35  $work/delta.tar" | sha256sum -c -
+          cp .sher-upload/sha256-manifest.txt "$work/manifest.txt"
+          tar -xf "$work/base.tar" -C "$work/site"
+          tar -xf "$work/delta.tar" -C "$work/site"
+          cd "$work/site"
+          sha256sum -c "$work/manifest.txt"
+          test "$(find . -type f | wc -l | tr -d ' ')" = "267"
+          echo "5d8008e5f43ddf2f3a429c5772b3c211410c7c81033509a803c309deead2f3e8  downloads/SHER.apk" | sha256sum -c -
+          test -f index.html
+          test -f app.html
+          test -f assets/original.mp4
+      - name: Create verified publication commit based on previous main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git checkout --detach 2fccd43a1becbd529f54c3a3b85b5770a015d8f1
+          git rm -r -f -- .
+          cp -a "$RUNNER_TEMP/sher-v15/site/." .
+          git add -A
+          test "$(git ls-files | wc -l | tr -d ' ')" = "267"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Replace SHER site with verified v15 and signed Android 1.1.1"
+          git push origin HEAD:refs/heads/staging-sher-v15-ready-20261223
+          git rev-parse HEAD

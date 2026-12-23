@@ -190,3 +190,13 @@ html,body{overflow:hidden}
  .shows .selection button{padding:7px 4px}
  .shows .show-preview{height:clamp(72px,23vh,130px)}
 }
+
+/* Native, full-resolution hardware-decoded motion; crisp original stills at stops. */
+.world{background:#030303 url(assets/stop0.png?v=10) center/contain no-repeat}
+.world canvas{opacity:0}
+.world .motion-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transform:none;display:block;pointer-events:none;opacity:0;z-index:0;transition:none}
+.world canvas{z-index:1;transition:none}
+@media(max-width:850px),(orientation:portrait),(pointer:coarse){
+ .world{background-size:cover}
+ .world .motion-video,.world canvas{object-fit:cover;object-position:50% 50%}
+}

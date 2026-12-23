@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#030303">
 <meta name="description" content="Приложение SHER для Android. Подберите шоу, составьте план мероприятия и свяжитесь с иллюзионистом напрямую.">
 <title>SHER — приложение для Android</title>
-<link rel="icon" href="assets/favicon.svg">
+<link rel="icon" href="assets/favicon.svg?v=17">
 <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face{font-family:Manrope;src:url(assets/manrope.ttf) format('truetype');font-weight:400;font-display:swap}
@@ -136,11 +136,16 @@ details p{color:var(--sub);margin:0 24px 19px 0;font-size:15px}
 .whats-new h3{font-size:24px;margin-bottom:8px}
 .whats-new p:last-child{margin:0;color:var(--sub);font-size:15px;line-height:1.6}
 @media(max-width:680px){.screens-section{padding:28px 0 22px}.screens-heading{gap:10px;align-items:center;margin-bottom:15px}.screens-heading p:not(.eyebrow){font-size:13px}.carousel-controls button{width:34px;height:34px;font-size:24px}.carousel-controls{gap:5px}.screenshot-gallery{gap:12px}.screenshot-gallery figure{flex:0 0 min(65vw,190px)}.screenshot-gallery figcaption{min-height:54px}.screen-dialog{padding:12px}.dialog-body{grid-template-columns:30px minmax(0,1fr) 30px;gap:5px}.dialog-step{width:30px;height:30px;font-size:23px}.dialog-top h2{font-size:20px}.dialog-close{width:34px;height:34px;font-size:24px}.whats-new{padding:17px}.dialog-body img{max-height:calc(100dvh - 145px)}}
+
+/* Selected mark 14; original SHER wordmark retained. */
+.brand{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.brand .sher-brand-mark{width:32px;height:32px;object-fit:contain;flex:none}
+@media(max-width:680px){.brand{gap:7px}.brand .sher-brand-mark{width:28px;height:28px}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="container">
-<a href="index.html" class="brand" aria-label="SHER, главная">SHER<sup>®</sup></a>
+<a href="index.html" class="brand" aria-label="SHER, главная"><img class="sher-brand-mark" src="assets/sher-mark.svg?v=17" width="32" height="32" alt="" aria-hidden="true"><span>SHER<sup>®</sup></span></a>
 <p class="tagline" aria-hidden="true"></p>
 <a class="back" href="index.html">На главный сайт</a>
 </div></header>

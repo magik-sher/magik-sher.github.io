@@ -200,3 +200,9 @@ html,body{overflow:hidden}
  .world{background-size:cover}
  .world .motion-video,.world canvas{object-fit:cover;object-position:50% 50%}
 }
+
+/* Selected SHER mark 14; retain original wordmark scale and responsive navigation. */
+.wordmark{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.wordmark .sher-brand-mark{width:32px;height:32px;object-fit:contain;flex:none;display:block}
+@media(max-width:600px){.wordmark{gap:7px}.wordmark .sher-brand-mark{width:28px;height:28px}}
+@media(max-width:350px){.wordmark{gap:5px}.wordmark .sher-brand-mark{width:24px;height:24px}}
